@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+/* 3D Viewport Box */
+.scene {
+    width: 500px;
+    height: 350px;
+    perspective: 1200px; /* Sets up the 3D depth perspective */
+}
+
+/* The actual card that flips */
+.card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d; /* Tells browser elements inside live in 3D space */
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+/* This class will be toggled by JavaScript */
+.card-3d.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* Styling shared by both Front and Back faces */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the back side when it's facing away */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Front Face Specifics */
+.card-front {
+    transform: rotateY(0deg);
+}
+
+/* Back Face Specifics */
+.card-back {
+    transform: rotateY(180deg); /* Starts turned around */
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* 3D Pop Effects for Content */
+.sun, .coffee {
+    font-size: 4.5rem;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+}
+
+h1, h2 {
+    color: #fff;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 
+        0 1px 0 #ccc,
+        0 2px 0 #c5c5c5,
+        0 3px 0 #bbb,
+        0 4px 10px rgba(0,0,0,0.15);
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: #634357;
+    text-shadow: none;
+}
+
+p {
+    color: #553c4c;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* Button on the back side */
+button {
+    margin-top: 1.5rem;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    background: #634357;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #4a3141;
+}
+
+.card-image {
+    width: 80px; /* Adjust the size as needed */
+    height: 80px; 
+    object-fit: contain;
+
+}
